@@ -9,11 +9,11 @@
    UNIT   Tokens are in rem, so the whole system scales as one unit.
           The root size is set per screen tier, keeping every
           proportion intact (values below are at the 16px base).
-          Desktop tiers run at 0.81x so the site reads denser:
+          Desktop tiers run compact (the owner's preferred density,
+          matched to how the site looked at 75% browser zoom):
             <= 960px     16px root     container (full width)
-            961-1439px   12.96px root  container 907px
-            1440-1799px  14.58px root  container 1021px
-            >= 1800px    16.2px root   container 1134px
+            961-1799px   12.15px root  container 851px
+            >= 1800px    13.5px root   container 945px
 
    TYPE   Four roles, each with one job:
             display  Archivo Black   hero headline, brand
@@ -30,8 +30,8 @@
      sm 14  buttons, small headings
      base 16  list titles, brand
           Reading text has its own two tokens (body, body-sm) that are
-          pinned per tier so paragraphs never drop below 16px on a laptop,
-          while headings and spacing keep the denser desktop scale.
+          set per tier (13.5px body on laptops, 15px on large screens)
+          so paragraphs stay a touch larger than the compact UI around them.
      md 20  card titles, contact emails
    SPACE  8-point grid: 4 8 12 16 24 32 48 64 96
    BORDER 3px default, 4px for section dividers and the nav. Radius 0.
@@ -110,7 +110,8 @@
   --container:70rem;  /* 1120 */
   --gutter:var(--s-5);
   --section-y:var(--s-9);
-  --nav-h:4rem;       /* 64 */
+  --nav-scale:1;     /* menu bar size multiplier (1.15 on desktop) */
+  --nav-h:calc(4rem * var(--nav-scale)); /* 64 at 1x */
   --measure:62ch;
   --dot:var(--s-5);   /* hero dot-grid pitch */
 
@@ -125,12 +126,12 @@
 
 /* Root unit per tier; everything in the system scales with it. Phones and
    tablets keep 100% so body text stays at the 16px reading minimum. */
-@media (min-width:961px){  html{ font-size:81%; } }      /* 12.96px */
-@media (min-width:1440px){ html{ font-size:91.125%; } }  /* 14.58px */
-@media (min-width:1800px){ html{ font-size:101.25%; } }  /* 16.2px  */
-/* Reading text per tier: 16 / 16.2 / 18px body, 14 / 14.2 / 15.75px small. */
-@media (min-width:961px){  :root{ --fs-body:1.2346rem; --fs-body-sm:1.0802rem; } }
-@media (min-width:1440px){ :root{ --fs-body:1.1111rem; --fs-body-sm:.9722rem; } }
+@media (min-width:961px){  html{ font-size:75.9375%; } }  /* 12.15px */
+@media (min-width:1800px){ html{ font-size:84.375%; } }   /* 13.5px  */
+/* The menu bar runs 15% larger than the compact desktop scale. */
+@media (min-width:961px){  :root{ --nav-scale:1.15; } }
+/* Reading text on desktop: 13.5 / 15px body, 11.8 / 13.1px small. */
+@media (min-width:961px){  :root{ --fs-body:1.1111rem; --fs-body-sm:.9722rem; } }
 
 /* ---------- base ---------- */
 *,*::before,*::after{ box-sizing:border-box; border-radius:var(--radius); }
@@ -227,14 +228,16 @@ strong{ font-weight:700; }
 }
 .nav .wrap{ height:100%; display:flex; align-items:center; justify-content:space-between; gap:var(--s-4); }
 .brand{
-  display:flex; align-items:center; gap:var(--s-3); text-decoration:none;
-  font-family:var(--display); font-size:var(--fs-base); text-transform:uppercase;
+  display:flex; align-items:center; gap:calc(var(--s-3) * var(--nav-scale)); text-decoration:none;
+  font-family:var(--display); font-size:calc(var(--fs-base) * var(--nav-scale)); text-transform:uppercase;
+  white-space:nowrap;
 }
-.brand img{ width:var(--logo); height:var(--logo); } /* the SE mark carries its own border + shadow */
+.brand img{ width:calc(var(--logo) * var(--nav-scale)); height:calc(var(--logo) * var(--nav-scale)); } /* the SE mark carries its own border + shadow */
 .menu-toggle{ display:none; }
-.nav .row{ gap:var(--s-1); }
+.nav .row{ gap:calc(var(--s-1) * var(--nav-scale)); }
 .nav .chip{
-  font-family:var(--body); font-size:var(--fs-sm); text-transform:none; letter-spacing:0;
+  font-family:var(--body); font-size:calc(var(--fs-sm) * var(--nav-scale)); text-transform:none; letter-spacing:0;
+  padding:calc(var(--s-2) * var(--nav-scale)); /* tight sides so every menu fits the container */
   background:transparent; border-color:transparent; box-shadow:none;
 }
 .nav .chip:hover, .nav .chip.is-current{ background:var(--yellow); border-color:var(--ink); box-shadow:var(--shadow-sm); transform:none; }
@@ -390,7 +393,7 @@ strong{ font-weight:700; }
 /* Nav: below 1080px the links fold into a Menu button that opens a
    full-width panel under the bar, so the sticky bar stays one row high. */
 @media (max-width:1080px){
-  .nav .menu-toggle{ display:inline-block; font-family:var(--mono); font-size:var(--fs-xs); text-transform:uppercase; letter-spacing:var(--track); background:var(--white); border-color:var(--ink); box-shadow:var(--shadow-sm); }
+  .nav .menu-toggle{ display:inline-block; font-family:var(--mono); font-size:calc(var(--fs-xs) * var(--nav-scale)); text-transform:uppercase; letter-spacing:var(--track); background:var(--white); border-color:var(--ink); box-shadow:var(--shadow-sm); }
   .nav .menu-toggle:hover, .nav.is-open .menu-toggle{ background:var(--yellow); }
   .nav .row#primary-nav{
     display:none; position:absolute; left:0; right:0; top:100%;
