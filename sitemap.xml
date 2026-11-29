@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://sameskandarinasab.com/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <image:image>
       <image:loc>https://sameskandarinasab.com/gallery/mohammadreza-sam-eskandarinasab-portrait.png</image:loc>
     </image:image>
@@ -37,9 +37,13 @@
   </url>
   <url>
     <loc>https://sameskandarinasab.com/astra-lab</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <image:image>
       <image:loc>https://sameskandarinasab.com/gallery/mohammadreza-sam-eskandarinasab-profile.jpg</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://sameskandarinasab.com/Sam-EskandariNasab-CV.pdf</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
 </urlset>
