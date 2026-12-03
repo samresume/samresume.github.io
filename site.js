@@ -1,6 +1,7 @@
 /* Shared behaviour for every page: footer year, recognition tabs, mobile menu, gallery arrows,
    current-section highlight in the nav, and the back-to-top square. */
 var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
+var td = document.getElementById("today"); if (td) td.textContent = new Date().toLocaleDateString("en-US", { weekday:"long", year:"numeric", month:"long", day:"numeric" });
 
 document.querySelectorAll(".tabs .chip").forEach(function(b){
   b.addEventListener("click", function(){
