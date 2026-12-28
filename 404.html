@@ -4,54 +4,62 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex" />
-<meta name="theme-color" content="#2A55C8" />
+<meta name="theme-color" content="#FFFFFF" />
 <title>Page not found | Sam EskandariNasab</title>
 <!-- Root-absolute paths: GitHub Pages serves this file for missing URLs at any depth. -->
-<link rel="icon" type="image/png" sizes="180x180" href="/assets/se-mark-blue.png?v=1" />
-<link rel="icon" type="image/svg+xml" href="/assets/se-mark-blue.svg?v=1" />
-<link rel="apple-touch-icon" href="/assets/se-mark-blue.png?v=1" />
+<link rel="icon" href="/favicon.ico?v=5" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="/assets/robot-mark.svg?v=1" />
+<link rel="apple-touch-icon" href="/assets/robot-mark.png?v=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Playfair+Display:wght@900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/styles.css?v=31" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/styles.css?v=43" />
+<link rel="stylesheet" href="/flow.css?v=96" />
 </head>
 <body>
 
-<div class="masthead">
-  <div class="wrap topbar">
-    <div class="datebox"><b id="today">Today</b><span>Logan, Utah · Utah State University</span></div>
-    <a class="mast-name" href="/">Sam EskandariNasab</a>
-    <div class="actions">
-      <a class="btn btn-primary" href="/">Home</a>
-      <a class="btn" href="/#contact">Contact</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><span class="brand-sun" aria-hidden="true"></span>Sam EskandariNasab</a>
+    <nav class="links" id="primary-nav" aria-label="Primary">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#education">Education</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <div class="docs">
+      <a class="btn btn-sun" href="/">Home</a>
     </div>
+    <button class="btn menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
   </div>
-  <p class="wrap mast-tag">PhD Candidate in Computer Science</p>
-</div>
+</header>
 
 <main id="top">
-  <section class="section">
+  <section class="hero lost">
     <div class="wrap">
-      <span class="kicker">Error 404</span>
-      <h1 class="hero-title">Page not found.</h1>
-      <div class="prose">
-        <p>This page does not exist or has moved. Everything on the site is reachable from the home page.</p>
+      <div class="hero-copy">
+        <span class="kicker">Error 404</span>
+        <h1 class="hero-title">Page not <span class="sun-word">found.</span></h1>
+        <p class="hero-bio">This page does not exist or has moved. Everything on the site is reachable from the home page.</p>
+        <div class="actions">
+          <a class="btn btn-sun" href="/">Back to home</a>
+          <a class="btn" href="/#contact">Contact</a>
+        </div>
       </div>
-      <div class="actions">
-        <a class="btn btn-primary" href="/">Back to home</a>
-        <a class="btn" href="/astra-lab">ASTRA Lab</a>
-      </div>
+      <img class="bot-lost" src="/assets/robot-mark.svg?v=1" width="64" height="64" alt="" />
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <a class="foot-mast" href="/">Sam EskandariNasab</a>
+  <div class="wrap foot-in">
     <p>© <span id="year"></span> Sam EskandariNasab</p>
   </div>
 </footer>
 
-<script src="/site.js?v=4"></script>
+<script src="/site.js?v=7"></script>
 </body>
 </html>

@@ -3,47 +3,35 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://sameskandarinasab.com/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image>
       <image:loc>https://sameskandarinasab.com/gallery/mohammadreza-sam-eskandarinasab-portrait.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sameskandarinasab.com/gallery/mohammadreza-sam-eskandarinasab-ieee-icdm-2025.jpg</image:loc>
+      <image:loc>https://sameskandarinasab.com/gallery/mohammadreza-sam-eskandarinasab-portrait-warm.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sameskandarinasab.com/gallery/mohammadreza-sam-eskandarinasab-siam-sdm-2025.jpg</image:loc>
+      <image:loc>https://sameskandarinasab.com/gallery/mohammadreza-sam-eskandarinasab-profile.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://sameskandarinasab.com/gallery/mohammadreza-sam-eskandarinasab-ieee-bigdata-2024.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sameskandarinasab.com/gallery/mohammadreza-sam-eskandarinasab-shine-2024-workshop.jpg</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://sameskandarinasab.com/gallery/mohammadreza-sam-eskandarinasab-shine-2024-portrait.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sameskandarinasab.com/gallery/mohammadreza-sam-eskandarinasab-shine-2026.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sameskandarinasab.com/gallery/mohammadreza-sam-eskandarinasab-msc-thesis-defense.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sameskandarinasab.com/gallery/mohammadreza-sam-eskandarinasab-msc-graduation.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://sameskandarinasab.com/gallery/mohammadreza-sam-eskandarinasab-academic-interview.jpg</image:loc>
     </image:image>
-  </url>
-  <url>
-    <loc>https://sameskandarinasab.com/astra-lab</loc>
-    <lastmod>2026-12-02</lastmod>
     <image:image>
-      <image:loc>https://sameskandarinasab.com/gallery/mohammadreza-sam-eskandarinasab-profile.jpg</image:loc>
+      <image:loc>https://sameskandarinasab.com/gallery/mohammadreza-sam-eskandarinasab-machine-learning-researcher.jpg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://sameskandarinasab.com/Sam-EskandariNasab-CV.pdf</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://sameskandarinasab.com/Sam-EskandariNasab-Resume.pdf</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>
