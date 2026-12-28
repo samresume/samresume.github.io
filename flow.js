@@ -146,30 +146,29 @@
 /* tiny background pieces, scattered only where there is no text or picture */
 (function(){
   "use strict";
-  var A = "#B9E6E6", B = "#85CED1", G = "#A6D9A4", H = "#7CC48A", W = "#fff";
+  var A = "#BDE7D3", B = "#86D4B1", G = "#B5DFA6", H = "#5DB98C", W = "#fff";
   var L = function(d, c, w){ return '<path d="' + d + '" fill="none" stroke="' + (c || B) + '" stroke-width="' + (w || 1.6) + '" stroke-linecap="round" stroke-linejoin="round"/>'; };
   var O = function(x, y, r, c){ return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>'; };
   /* each drawing is about 20 units wide, centered on 0,0 */
   var R = function(x, y, w, h, r, c){ return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" fill="' + c + '"/>'; };
   var big = [
-    /* robot */ L("M0-7v-3") + O(0, -10.5, 1.6, B) + R(-10, -7, 20, 15, 6, A) + R(-7, -4, 14, 9, 4, "#5FA9B1") + O(-3, .4, 1.4, W) + O(3, .4, 1.4, W),
+    /* robot */ L("M0-7v-3") + O(0, -10.5, 1.6, B) + R(-10, -7, 20, 15, 6, A) + R(-7, -4, 14, 9, 4, "#4FA582") + O(-3, .4, 1.4, W) + O(3, .4, 1.4, W),
     /* chip */ L("M-4-8v-2.5M4-8v-2.5M-4 8v2.5M4 8v2.5M-8-4h-2.5M-8 4h-2.5M8-4h2.5M8 4h2.5", B, 2) + R(-8, -8, 16, 16, 3, A) + R(-4, -4, 8, 8, 1.5, W),
     /* neural network */ L("M-9-5L0-9M-9-5L0 0M-9-5L0 9M-9 5L0-9M-9 5L0 0M-9 5L0 9M0-9L9 0M0 0H9M0 9L9 0", A, 1.1) + O(-9, -5, 2.5, B) + O(-9, 5, 2.5, B) + O(0, -9, 2.5, H) + O(0, 0, 2.5, H) + O(0, 9, 2.5, H) + O(9, 0, 2.7, B),
     /* brain */ '<path d="M-1-9C-5-11-8-8-8-6-11-4-11 0-9 2-10 6-6 9-1 8z" fill="' + G + '"/><path d="M1-9C5-11 8-8 8-6 11-4 11 0 9 2 10 6 6 9 1 8z" fill="' + A + '"/>' + L("M-8-2C-6-3-4-2-4 0M-5 5C-5 3-3 3-1 4M8-2C6-3 4-2 4 0M5 5C5 3 3 3 1 4", W, 1.3),
     /* chat bubble */ '<path d="M-6-8H6C9-8 10-6 10-4V2C10 5 9 6 6 6H-1L-6 10V6C-9 6-10 5-10 2V-4C-10-6-9-8-6-8z" fill="' + G + '"/>' + O(-4.5, -1, 1.4, W) + O(0, -1, 1.4, W) + O(4.5, -1, 1.4, W),
     /* code */ L("M-5-6L-11 0-5 6M5-6L11 0 5 6", B, 2) + L("M2-8L-2 8", H, 2),
-    /* signal */ L("M-10 0C-7-9-4-9 0 0S7 9 10 0", B, 1.8),
+    /* the letters AI */ R(-10, -9, 20, 18, 5, B) + L("M-6 4.500L-2.500-4.500 1 4.500M-4.800 1.500H-.2M5-4.500V4.500", W, 2),
     /* attention grid */ [B, A, A, A, H, G, A, G, B].map(function(c, i){ return R(-9 + i % 3 * 6.4, -9 + Math.floor(i / 3) * 6.4, 5.2, 5.2, 1.2, c); }).join(""),
-    /* bell curve */ L("M-11 7H11", A, 1.4) + L("M-10 6C-4 6-4-8 0-8S4 6 10 6", H, 1.8)
+    /* model fitted to data */ L("M-9-9V9H10", B, 1.8) + L("M-6 5L8-7", H, 1.8) + O(-4, -1, 1.7, B) + O(1, 3.5, 1.7, B) + O(2, -6, 1.7, B) + O(7, -1, 1.7, B)
   ];
-  var small = [O(0, 0, 2.2, B), O(0, 0, 2.6, G), '<circle r="3" fill="none" stroke="' + B + '" stroke-width="1.4"/>', O(0, 0, 1.6, H)];
 
   function scatter(sec, words, pics, seed){
     var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), width = 0;
     svg.setAttribute("class", "bits"); svg.setAttribute("aria-hidden", "true"); sec.insertBefore(svg, sec.firstChild);
     function draw(){
       if (sec.clientWidth === width) return; width = sec.clientWidth;
-      var o = sec.getBoundingClientRect(), w = width, h = sec.clientHeight, s = seed, out = "", bag = [], n = 0, k = innerWidth < 760 ? .6 : 1, cell = 124 * k, no = [];
+      var o = sec.getBoundingClientRect(), w = width, h = sec.clientHeight, s = seed, out = "", bag = [], k = innerWidth < 760 ? .6 : 1, cell = 144 * k, no = [];
       var rnd = function(){ s = (s * 16807) % 2147483647; return s / 2147483647; };
       var add = function(r, pad){ if (r.width) no.push([r.left - o.left - pad, r.top - o.top - pad, r.right - o.left + pad, r.bottom - o.top + pad]); };
       words.forEach(function(q){ sec.querySelectorAll(q).forEach(function(e){ var r = document.createRange(); r.selectNodeContents(e); add(r.getBoundingClientRect(), 14); }); });
@@ -177,12 +176,12 @@
         while (p && p !== sec){ l += p.offsetLeft; t += p.offsetTop; p = p.offsetParent; }  /* resting place, not where the entrance animation has it */
         no.push([l - 16, t - 16, l + e.offsetWidth + 16, t + e.offsetHeight + 16]); });
       for (var y = 0; y < h; y += cell) for (var x = 0; x < w; x += cell){
-        var size = .78 + rnd() * .32, tiny = (n++ % 2) === 1, px = x + cell * (.22 + rnd() * .56), py = y + cell * (.22 + rnd() * .56), turn = rnd() * 50 - 25, t = rnd(), pick = rnd(), r = (tiny ? 4 : 11 * size) + 2;
+        var size = .78 + rnd() * .32, px = x + cell * (.22 + rnd() * .56), py = y + cell * (.22 + rnd() * .56), turn = rnd() * 30 - 15, t = rnd(), pick = rnd(), r = 11 * size + 2;
         if (px < r || py < r || px > w - r || py > h - r - 2) continue;
         if (no.some(function(b){ return px + r > b[0] && px - r < b[2] && py + r > b[1] && py - r < b[3]; })) continue;
         if (!bag.length) bag = big.slice();
-        var art = tiny ? small[Math.floor(pick * small.length)] : bag.splice(Math.floor(pick * bag.length), 1)[0];
-        out += '<g transform="translate(' + px.toFixed(1) + " " + py.toFixed(1) + ") rotate(" + turn.toFixed(0) + ") scale(" + (tiny ? 1 : size * (k < 1 ? .9 : 1)).toFixed(2) + ')"><g' + (t < .45 ? ' class="tw" style="animation-delay:-' + (t * 20).toFixed(1) + 's"' : "") + ">" + art + "</g></g>";
+        var art = bag.splice(Math.floor(pick * bag.length), 1)[0];
+        out += '<g transform="translate(' + px.toFixed(1) + " " + py.toFixed(1) + ") rotate(" + turn.toFixed(0) + ") scale(" + (size * (k < 1 ? .9 : 1)).toFixed(2) + ')"><g' + (t < .45 ? ' class="tw" style="animation-delay:-' + (t * 20).toFixed(1) + 's"' : "") + ">" + art + "</g></g>";
       }
       svg.innerHTML = out;
     }
