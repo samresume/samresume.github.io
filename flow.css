@@ -240,7 +240,7 @@ h1, h2, h3, h4, .brand, .mail, .pick, .deg, #gallery .shot figcaption{ font-fami
 @media (max-width:1080px){ .city{ width:min(100vw, 53svh, 31rem); margin-left:calc(min(100vw, 53svh, 31rem) / -2); } }
 @media (prefers-reduced-motion:reduce){ .city{ animation:none; } }
 @media (min-width:1081px) and (max-width:1200px){ .nav .nav-in{ gap:var(--s-3); } .nav .docs .btn{ padding-inline:.6rem; } }
-.brand-sun{ width:1.4rem; height:1.4rem; border-radius:0; background:url(assets/robot-mark.svg?v=1) center / contain no-repeat; box-shadow:none; }
+.brand-sun{ width:1.75rem; height:1.75rem; flex:none; border-radius:0; background:url(assets/chip-mark.svg?v=1) center / contain no-repeat; box-shadow:none; }
 @media (prefers-reduced-motion:reduce){ .bot, .link, .signal .head i{ transition:none !important; } }
 /* research interests: a small picture for each topic */
 .topics{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s-2); } .topics li{ display:flex; align-items:center; gap:var(--s-3); font-size:var(--fs-body); line-height:1.3; color:var(--ivory); }
