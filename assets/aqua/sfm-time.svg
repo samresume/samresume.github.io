@@ -2,7 +2,7 @@
 <title>SFM-Time architecture: noise passes through K flow-time segments, each with its own velocity stack conditioned by one shared Transformer trunk, to produce a time series.</title>
 <defs>
 <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.6 7.4 4 0 7.4z" fill="#14161C"/></marker>
-<marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.6 7.4 4 0 7.4z" fill="#0B6670"/></marker>
+<marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.6 7.4 4 0 7.4z" fill="#0B7A54"/></marker>
 </defs>
 <rect width="480" height="240" fill="#fff"/>
 <text x="16" y="22" text-anchor="start" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#3A3E47">SAMPLING · NOISE → DATA</text>
@@ -18,25 +18,25 @@
 <text x="342.0" y="66.5" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#14161C">seg K</text>
 <text x="342.0" y="81.5" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#3A3E47">M Euler</text>
 <text x="274" y="74" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#14161C">···</text>
-<circle cx="444" cy="70" r="15" fill="#85CED1" stroke="#0B6670" stroke-width="1.4"/>
+<circle cx="444" cy="70" r="15" fill="#86D4B1" stroke="#0B7A54" stroke-width="1.4"/>
 <text x="444" y="70.5" text-anchor="middle" dominant-baseline="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-style="italic" font-weight="600" fill="#14161C">x̂</text>
 <path d="M47 70 H62" fill="none" stroke="#14161C" stroke-width="1.4" marker-end="url(#a)"/>
 <path d="M148 70 H164" fill="none" stroke="#14161C" stroke-width="1.4" marker-end="url(#a)"/>
 <path d="M250 70 H258" fill="none" stroke="#14161C" stroke-width="1.4" marker-end="url(#a)"/>
 <path d="M288 70 H298" fill="none" stroke="#14161C" stroke-width="1.4" marker-end="url(#a)"/>
 <path d="M384 70 H427" fill="none" stroke="#14161C" stroke-width="1.4" marker-end="url(#a)"/>
-<rect x="64" y="146" width="320" height="46" rx="8" fill="#BCE5E6" stroke="#0B6670" stroke-width="1.4"/>
+<rect x="64" y="146" width="320" height="46" rx="8" fill="#BDE7D3" stroke="#0B7A54" stroke-width="1.4"/>
 <text x="224.0" y="165.5" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#14161C">Shared representation trunk</text>
 <text x="224.0" y="180.5" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#3A3E47">Transformer · RoPE · one pass per step</text>
-<path d="M106 145 V97" fill="none" stroke="#0B6670" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#b)"/>
-<path d="M208 145 V97" fill="none" stroke="#0B6670" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#b)"/>
-<path d="M342 145 V97" fill="none" stroke="#0B6670" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#b)"/>
-<text x="112" y="126" text-anchor="start" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#0B6670">per-token AdaLN</text>
-<path d="M64 218 H384" stroke="#CBD2DB" stroke-width="1.4"/>
-<path d="M64 213 V223" stroke="#CBD2DB" stroke-width="1.4"/>
-<path d="M158 213 V223" stroke="#CBD2DB" stroke-width="1.4"/>
-<path d="M292 213 V223" stroke="#CBD2DB" stroke-width="1.4"/>
-<path d="M384 213 V223" stroke="#CBD2DB" stroke-width="1.4"/>
+<path d="M106 145 V97" fill="none" stroke="#0B7A54" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#b)"/>
+<path d="M208 145 V97" fill="none" stroke="#0B7A54" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#b)"/>
+<path d="M342 145 V97" fill="none" stroke="#0B7A54" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#b)"/>
+<text x="112" y="126" text-anchor="start" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#0B7A54">per-token AdaLN</text>
+<path d="M64 218 H384" stroke="#CBDAD3" stroke-width="1.4"/>
+<path d="M64 213 V223" stroke="#CBDAD3" stroke-width="1.4"/>
+<path d="M158 213 V223" stroke="#CBDAD3" stroke-width="1.4"/>
+<path d="M292 213 V223" stroke="#CBDAD3" stroke-width="1.4"/>
+<path d="M384 213 V223" stroke="#CBDAD3" stroke-width="1.4"/>
 <text x="64" y="236" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#3A3E47">t = 1</text>
 <text x="384" y="236" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#3A3E47">t = 0</text>
 <text x="224" y="236" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#3A3E47">flow time, split into K segments</text>
