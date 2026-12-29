@@ -23,9 +23,11 @@ main{ position:relative; }
 .flow-hero .wrap{ width:100%; max-width:106rem; }
 .flow-hero .hero-grid{ flex:1; position:relative; z-index:1; grid-template-columns:minmax(0,1.62fr) minmax(0,1fr); gap:var(--s-5); align-items:center; }
 .flow-hero .hero-copy{ padding:var(--s-5) 0; gap:var(--s-4); }
-.flow-hero .hero-role{ margin:0 0 0 -.04em; font-family:var(--head); font-size:min(4.05vw, 4.9rem); font-weight:700; line-height:1.04; letter-spacing:-.02em; }
+.flow-hero{ --role:min(4.05vw, 4.9rem); }
+.flow-hero .hero-role{ margin:0 0 0 -.04em; font-family:var(--head); font-size:var(--role); font-weight:700; font-variation-settings:"opsz" 72; line-height:1.04; letter-spacing:-.02em; }
 .flow-hero .hero-role .nb{ display:block; } .flow-hero .hero-role .ds{ color:var(--sun-ink); }
-.flow-hero .hero-title{ font-size:clamp(1.4rem, 1.75vw, 2rem); line-height:1.2; letter-spacing:-.01em; white-space:nowrap; }
+/* the name: medium weight, display letterforms, exactly as wide as "Machine Learning" under it */
+.flow-hero .hero-title{ font-size:calc(var(--role) * .563); font-weight:500; font-variation-settings:"opsz" 72; line-height:1.15; white-space:nowrap; }
 .flow-hero .hero-title span{ display:inline-block; }
 .flow-hero .hero-bio{ max-width:33em; font-size:clamp(1.05rem, 1.25vw, 1.45rem); line-height:1.6; font-weight:400; text-wrap:pretty; margin-top:var(--s-3); text-align:left; hyphens:manual; -webkit-hyphens:manual; }
 .flow-hero .sun-fig{ align-self:end; justify-content:flex-end; height:100%; }
@@ -187,7 +189,7 @@ main{ overflow-x:clip; }
   #contact > .wrap{ grid-template-columns:minmax(0,1fr); }
   #contact .together{ grid-column:1; grid-row:auto; width:min(100%, 24rem); margin-top:var(--s-7); }
   .flow-hero .hero-grid{ grid-template-columns:minmax(0,1fr); gap:0; }
-  .flow-hero .hero-role{ font-size:min(8.4vw, 3.8rem); } .flow-hero .hero-bio{ font-size:clamp(1.05rem, 1.7vw, 1.25rem); }
+  .flow-hero{ --role:min(9.6vw, 3.8rem); } .flow-hero .hero-bio{ font-size:clamp(1.05rem, 1.7vw, 1.25rem); }
   .flow-hero .hero-photo{ height:min(53svh, 31rem); }
   .flow-hero .sun-fig{ height:auto; overflow:hidden; border-bottom:2px solid var(--sun); margin-inline:calc(-1 * var(--gutter)); }
 }
@@ -229,7 +231,7 @@ h1, h2, h3, h4, .brand, .mail, .pick, .deg, #gallery .shot figcaption{ font-fami
 :root{ --fs-card:1.75rem; } .title-item, .pick, #gallery .shot figcaption{ font-size:calc(var(--fs-body) * 1.08); }
 @media (min-width:961px){ :root{ --fs-body-sm:1.15rem; } } @media (max-width:960px){ :root{ --fs-card:1.5rem; --fs-body-sm:.95rem; } }
 .pub .title-item{ font-size:calc(var(--fs-body) * 1.08); } .it{ font-size:1.08rem; } @media (max-width:960px){ .it{ font-size:.9rem; } } @media (max-width:560px){ .it{ font-size:.83rem; gap:.4em; padding-inline:.5em .7em; } }
-.flow-hero .hero-title{ margin-bottom:.15em; }
+.flow-hero .hero-title{ margin-bottom:.28em; }
 /* typing cursor beside the first name */
 .flow-hero .sun-word{ position:relative; } .flow-hero .sun-word.typing::after{ content:""; position:absolute; right:-.13em; top:.12em; bottom:.14em; width:2px; background:var(--sun-ink); }
 /* the data center (.city) stands on the line under the opening, behind the photo */
